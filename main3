@@ -1,0 +1,38 @@
+import itertools
+from random import uniform
+
+A = [0,1]
+
+for w  in itertools.product(A, repeat=10):
+  print(w)
+
+
+
+def is_subword_of(u,v):
+  for i in range(len(v)-len(u)+1):
+    if v[i:len(u)+i] == u:
+      return True
+  return False
+
+u = "bc"
+v = "abcd"
+
+print(is_subword_of(u,v))
+
+c = 0
+
+for w in itertools.product([0,1],repeat=10):
+  if is_subword_of((0,1,1),w):
+    c += 1
+    print(c)
+
+
+def is_primitive(w):
+  n = len(w); # 文字列の長さ
+  for i in range(1, n // 2 + 1): # 文字列の長さの半分まで(wが同じ言語を複数回繰り返しているか確認)
+    if n % i == 0: #文字列の長さがiで割り切れるか確認(割り切れる場合、wを長さiの部分語で割り切れる可能性)
+      if w == w[:i] * (n//i): #wの先頭からi文字までの部分語をn//i回繰り返した文字列とｗが一致するか確認
+        return False
+  return True
+
+print(is_primitive("abc"))
